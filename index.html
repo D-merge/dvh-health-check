@@ -285,6 +285,7 @@
           <label class="opt"><input type="checkbox" data-val="chol" onchange="onGroupCheck(this,'risk')"><span>I have high cholesterol</span></label>
           <label class="opt"><input type="checkbox" data-val="family" onchange="onGroupCheck(this,'risk')"><span>Family history of heart disease, stroke or diabetes</span></label>
           <label class="opt"><input type="checkbox" data-val="inactive" onchange="onGroupCheck(this,'risk')"><span>I'm not very physically active</span></label>
+          <label class="opt"><input type="checkbox" data-val="menopause" onchange="onGroupCheck(this,'risk')"><span>I'm experiencing menopause or perimenopause symptoms, or having treatment for them</span></label>
           <label class="opt"><input type="checkbox" data-val="none" onchange="onGroupCheck(this,'risk')"><span>None of these</span></label>
         </div>
       </div>
@@ -468,7 +469,11 @@ function buildResults(a){
   const hasCondition = conditions.length>0 && !conditions.includes('none');
   const hasHeartDx = conditions.includes('heart');
   const risk = (a.risk||[]).filter(x=>x!=='none');
-  const hasRisk = risk.length>0 || overweight;
+  const hasRisk = risk.filter(x=>x!=='menopause').length>0 || overweight;
+
+  if(risk.includes('menopause')){
+    r.push({item:'MBS 695', title:'Menopause & Perimenopause Health Assessment', why:"A dedicated check for anyone experiencing symptoms of menopause or perimenopause (or already having treatment for them) — covers symptoms, wellbeing, relevant screening (like cervical screening, mammography or bone density), and a personalised management plan. Available once every 12 months."});
+  }
 
   if(a.atsi === 'yes'){
     r.push({item:'MBS 715', title:'Aboriginal & Torres Strait Islander Health Check', why:"A yearly, whole-of-health check designed specifically for Aboriginal and/or Torres Strait Islander people, covering physical, social and emotional wellbeing. It's free and can be done at any age."});
